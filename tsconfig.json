@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@jyostudio/nihongo-typeset": ["./src/index.ts"],
+      "@jyostudio/nihongo-typeset/elements": ["./src/elements.ts"],
+      "@jyostudio/nihongo-typeset/web": ["./src/web.ts"],
+      "@jyostudio/nihongo-typeset/node": ["./src/node.ts"]
+    },
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "@webgpu/types"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "demo/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"]
+}

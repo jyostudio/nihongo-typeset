@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Web component CSS regression</title>
+<style>
+  #container { font-size: 40px; }
+  jyo-nihongo { width: 700px; }
+</style>
+<pre id="result">RUNNING</pre>
+<div id="container"></div>
+<script type="module">
+  import { NihongoTextElement } from "../dist/elements.js";
+  const makeRubyChunk = (base, kana, extra) => ({
+    base, kana, ...extra, joinRomaji: "space", dictionary: false, source: "raw",
+  });
+  const result = document.querySelector("#result");
+  const container = document.querySelector("#container");
+  const element = new NihongoTextElement();
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const rendered = (change) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("render timeout")), 3000);
+    element.addEventListener("nihongo-rendered", () => { clearTimeout(timer); resolve(); }, { once: true });
+    element.addEventListener("nihongo-error", (event) => { clearTimeout(timer); reject(event.detail.error); }, { once: true });
+    change();
+  });
+  const sizes = () => {
+    const texts = element.scene.primitives.filter((p) => p.type === "text");
+    return ["漢", "か", "kan"].map((value) => texts.find((p) => p.text === value)?.size);
+  };
+  const expectSizes = (expected) => assert(JSON.stringify(sizes()) === JSON.stringify(expected), `sizes: ${sizes()} != ${expected}`);
+  try {
+    element.chunks = [makeRubyChunk("漢", "かん", { romaji: "kan", rubyMode: "center" })];
+    element.options = { fontSize: 999, kanaFontSize: 999, romajiFontSize: 999, maxHeight: 1 };
+    element.setAttribute("font-size", "999");
+    await rendered(() => container.append(element));
+    expectSizes([40, 19.2, 16]);
+    await rendered(() => container.style.fontSize = "20px");
+    expectSizes([20, 9.6, 8]);
+    // 更改样式表而不是 class/style 属性，验证 1em ResizeObserver 探针。
+    await rendered(() => document.styleSheets[0].insertRule("#container { font-size: 50px !important; }", 0));
+    expectSizes([50, 24, 20]);
+    await rendered(() => {
+      element.style.maxHeight = "200px";
+      element.options = { writingMode: "vertical-rl", showRomaji: false };
+      element.chunks = Array.from({ length: 8 }, () => makeRubyChunk("漢", "かん", { romaji: "kan" }));
+    });
+    assert(element.scene.height === 200, `height: ${element.scene.height}`);
+    const xs = new Set(element.scene.primitives.filter((p) => p.type === "text" && p.text === "漢").map((p) => p.x));
+    assert(xs.size > 1, "CSS max-height must wrap vertical columns");
+    let renders = 0;
+    element.addEventListener("nihongo-rendered", () => renders++);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    assert(renders === 0, "layout must not cause a render loop");
+    result.textContent = "PASS: CSS inheritance, stylesheet changes, legacy options, automatic ruby sizes, vertical max-height, no render loop";
+  } catch (error) {
+    result.textContent = `FAIL: ${error.stack}`;
+  }
+</script>

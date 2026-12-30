@@ -1,0 +1,76 @@
+{
+  "name": "@jyostudio/nihongo-typeset",
+  "version": "0.1.0",
+  "description": "跨运行时日语排版引擎：支持假名注音、句子级音标、罗马音、Web Components、Canvas2D、WebGL、WebGPU 与 Node 原生 PNG 渲染。",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "./dist/elements.js",
+    "./src/language/tokenizer.ts"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    },
+    "./elements": {
+      "types": "./dist/elements.d.ts",
+      "import": "./dist/elements.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "nihongo-render": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "assets/ipadic/LICENSE-2.0.txt",
+    "assets/ipadic/NOTICE.md",
+    "assets/pitch",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:types": "tsc -p tsconfig.types.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/language.test.mjs tests/ruby-layout.test.mjs tests/article.test.mjs tests/node-render.test.mjs tests/jyostudio.test.mjs tests/pitch-coverage.test.mjs tests/readme.test.mjs tests/elements.test.mjs",
+    "demo": "vite --config demo/vite.config.ts --host 127.0.0.1 --port 4173",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "demo:preview": "vite preview --config demo/vite.config.ts --host 127.0.0.1 --port 4173",
+    "render": "node dist/cli.js render",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@jyostudio/io": "^0.2.1",
+    "@jyostudio/overload": "^0.2.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "@sglkc/kuromoji": "^1.1.0",
+    "pngjs": "^7.0.0"
+  },
+  "optionalDependencies": {
+    "gl": "^8.1.6",
+    "webgpu": "^0.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@webgpu/types": "^0.1.60",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

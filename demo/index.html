@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="NIHONGO TYPESET 日语排版库演示：输入任意日文，实时查看假名、罗马音、注音与音调排版效果。"
+    />
+    <title>NIHONGO TYPESET · 日语排版演示</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c34a36'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff9f2' font-family='serif'%3E日%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div class="brand">
+          <span class="seal" aria-hidden="true">日</span>
+          <div>
+            <p class="eyebrow">NIHONGO TYPESET</p>
+            <h1>日语注音与排版演示</h1>
+          </div>
+        </div>
+        <p class="intro">
+          输入日文，查看假名、罗马音与音调，比较横排、竖排和不同注音样式。
+        </p>
+      </header>
+
+      <div class="workspace">
+        <section class="panel controls" aria-label="文本与显示设置">
+          <div class="field">
+            <label for="input">日文文本</label>
+            <textarea
+              id="input"
+              data-testid="text-input"
+              rows="6"
+              spellcheck="false"
+              placeholder="输入或粘贴任意日文…"
+            >今日はいい天気ですね。</textarea>
+            <div class="examples" id="examples" aria-label="示例文本"></div>
+          </div>
+
+          <div class="control-grid">
+            <div class="field">
+              <label for="tone-mode">音调样式</label>
+              <select id="tone-mode">
+                <option value="line">连线（line）</option>
+                <option value="simple">简标（simple）</option>
+                <option value="number">数字（number）</option>
+                <option value="none">不显示</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tone-color">音调颜色</label>
+              <select id="tone-color">
+                <option value="red">朱红</option>
+                <option value="black">墨黑</option>
+                <option value="blue">靛蓝</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ruby-mode">注音模式</label>
+              <select id="ruby-mode">
+                <option value="auto">自动</option>
+                <option value="center">居中</option>
+                <option value="distributed">均布</option>
+                <option value="aligned">逐段对齐</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="writing-mode">书写方向</label>
+              <select id="writing-mode">
+                <option value="horizontal-tb">横排</option>
+                <option value="vertical-rl">竖排（縦書き）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="font-family">字体</label>
+              <select id="font-family">
+                <option value="sans">系统黑体（Gothic）</option>
+                <option value="serif">系统明朝（Mincho）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggles" aria-label="显示开关">
+            <label class="toggle">
+              <input id="show-ruby" type="checkbox" checked />
+              <span>假名注音</span>
+            </label>
+            <label class="toggle">
+              <input id="show-romaji" type="checkbox" checked />
+              <span>罗马音</span>
+            </label>
+          </div>
+          <p class="hint">
+            部分音调为预测值，仅供参考；专有名词和新词可能需要补充读音。
+          </p>
+        </section>
+
+        <section class="panel paper" aria-label="排版结果">
+          <div class="paper-head">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <h2>实时预览</h2>
+            </div>
+            <span class="status" id="status" role="status">正在加载…</span>
+          </div>
+
+          <div class="stage" id="stage">
+            <jyo-nihongo id="display" data-testid="display">今日はいい天気ですね。</jyo-nihongo>
+          </div>
+
+          <div class="reading" aria-live="polite">
+            <div class="reading-card">
+              <span class="reading-label">假名</span>
+              <p id="kana">—</p>
+            </div>
+            <div class="reading-card">
+              <span class="reading-label">罗马音</span>
+              <p id="romaji">—</p>
+            </div>
+          </div>
+          <p class="hint reading-warning" id="reading-warning" role="status" hidden></p>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span>NIHONGO TYPESET</span>
+        <span>日语注音 · 罗马音 · 音调</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
